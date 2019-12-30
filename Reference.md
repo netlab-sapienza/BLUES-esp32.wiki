@@ -21,6 +21,7 @@ The header contains useful information regarding the message. The following elem
 4. Number of hops (1 byte)
 5. Sequence number of the current packet (1 byte)
 6. Payload size (namely psize) (1 byte)
+
 Some of these members are not yet used, while ID and psize are currently used to parse the message during deserialization processes.
 ## Payload
 The payload contains the data units that need to be shared between the nodes. Obviously multiple data structures are already implemented, however the procedure needed to implement other data structures is quite straightforward.
