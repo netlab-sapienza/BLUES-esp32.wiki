@@ -1,5 +1,33 @@
 # BE-Mesh ESP32
-## Usage Guide
+In this project, you will see an implementation of the [BE-MESH](https://ieeexplore.ieee.org/abstract/document/8845084) paradigm for BLE mesh networks presented the last year.
+
+The protocol relies on the top layer of the BLE stack, composed by the GAP (Generic Access Profile) and the GATT (Generic Attribute Profile). Briefly, we will understand how GAP/GATT profiles work:
+## GAP
+The GAP protocol handles the connection mechanisms between devices, of which we can distinguish 4 roles (however only 2 are used now):
+* __Peripheral__: Device that advertises its presence to neighbour devices
+* __Central__: Device that scans for advertisements, and initiate connections with other devices.
+## GATT
+The GATT protocol handles data exchange between devices. Here we can define two additional roles:
+* __Server__: Exposes data through the use of a _Service Table_, cannot directly send data to clients, however, it can notify them about changes on the Service table
+* __Client__: Can execute write/read operations on the Server.
+
+Notice that these roles are not exclusive, hence a device can be concurrently a Client and a Server.
+
+## Be-Mesh protocol
+The purpose of Be-Mesh is to provide the tools to establish a dynamic scatter-net across multiple BLE devices (Both Android smartphones and ESP32 nodes). The protocol should be able to recover from losses in order to maintain the biggest possible network.
+
+Two roles are defined in the protocol:
+* Server
+  * Peripheral (GAP)
+  * Server/Client (GATT)
+  * Establish at most 7 connections with other devices
+* Client
+  * Central (GAP)
+  * Client (GATT)
+  * Establish a connection with a single server device.
+
+TODO: Insert Be-Mesh issues and solutions
+## User Guide
 ### What you need
 The project relies on the **ExpressIf ESP toolchain**. You can follow their installation guide [here](https://docs.espressif.com/projects/esp-idf/en/stable/get-started/index.html)
 
