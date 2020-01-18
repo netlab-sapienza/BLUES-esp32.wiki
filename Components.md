@@ -1,18 +1,18 @@
 # Extend the project by defining a new component
 Adding a new component to the project requires few steps:
-1. Create a directory called <component name> under _/components/bemesh_. The component name must be unique so 1. that it won't interfere with other component's names during the registration step.
-2. Fill <component_name> directory with some _.cpp_ or _.c_ code files. Those files will define the functions "offered" by the component. In the same directory **create a directory called _include_ (don't use another name)**. The include directory will contain all the header files of the component source code, **but not other components' header files**.
+1. Create a directory called <component_name> in _/components/bemesh_. The component name must be unique so that it won't interfere with other component's names during the registration step.
+2. Fill <component_name> directory with some _.cpp_ or _.c_ code files. Those files will define the functions "offered" by the component. In the same directory **create a new directory called _include_ (don't use another name)**. The include directory will contain all the header files of the component source code, **but not other components' header files**.
 3. Create a CMakeList.txt inside <component_name>. This CMake will define all components dependencies and requirements as well as flags used to compile the component source code. The CMakeLists.txt must be organized as follow.
-* Define a **list variable** that contains the names of all the components required by this component. For example, a component that need _master_, _slave_, _kernel_, _mid-tier_, _common_ will have :
+Define a **list variable** that contains the names of all the components required by this component. For example, a component that need _master_, _slave_, _kernel_, _mid-tier_, _common_ will have :
     
     list(APPEND <component_list_name> "master" "slave" "kernel" "mid-tier" "common")
 
-* Define a **list variable** that keeps track of the component sources. For example:
+Define a **list variable** that keeps track of the component sources. For example:
 
     list(APPEND SOURCES "bemesh_messages_v2.cpp" "message_handler_v2.cpp" "routing.cpp" "rtable.cpp")
 
 Once the component is registered, all the .cpp file mentioned above will be compiled.
-Paste this code to build all the include paths for the component:
+Paste this code int the following lines of the CMake to build all the include paths for the component:
 
     set(BASE_PATH_TO_INCLUDE "../")
     list(APPEND INCLUDE_LIST )
