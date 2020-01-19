@@ -46,7 +46,7 @@ struct device {
   uint8_t rssi;         // Received signal strength indication
 }
 ```
-which is useful for a complete track of the devices found after the *scan* function. In fact, the scan procedure returns a complete list of objects *struct device* once it ends. The selection of the Server to connect with is then taken in the Application layer using some criteria explained [here](/BE-Mesh/esp32-ble-mesh/wiki/Scan/_edit#application-layer).
+which is useful for a complete track of the devices found after the *scan* function. In fact, the scan procedure returns a complete list of objects *struct device* once it ends. The selection of the Server to connect with is then taken in the Application layer using some criteria explained [here](/BE-Mesh/esp32-ble-mesh/wiki/Scanning#application-layer).
 
 With regard to GATT protocol, Slaves have another callback called *gattc_profile_event_handler()* and that handles another set of events different from GAP ones. In fact, in this part, we assume that a connection request has been sent to a Master so that we can manage it. The event of interest here, for the scanning part, is the *ESP_GATTC_CONNECT_EVT* event which ensures that the connection was successful.
 
