@@ -4,6 +4,7 @@ A scanning procedure can be started either from a Slave or Master entity, which 
 We decided that a Master device advertises itself with a standard name which is "SERVER-CX-SY":
 - X stands for the number of clients (Slaves) connected
 - Y stands for the number of servers (Masters) connected using an *internal_client* structure, either incoming or outgoing
+
 This project choice is useful to understand the number of connected devices in a network and visualize how it grows during the experimentation.
 
 # Events and primitives
