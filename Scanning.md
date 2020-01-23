@@ -69,5 +69,16 @@ bool is_scanning()
 ```
 Returns True iff one of the internal clients is scanning, False otherwise.
 
+# Connection steps
+After a full scanning of the environment has been done, the Slave entity, either a Client or an internal one, is ready to select one of the Master devices returned by the scan procedure. 
+
+<br/>
+<br/>
+<p align="center">
+<img src="https://i.ibb.co/BCQnyd5/something.png" width="500" height="600" />
+<\p>
+
+As shown in the image, the connection procedure is composed of several steps. A connection attempt is done using the *connectTo()* function explained in the previous [section](/BE-Mesh/esp32-ble-mesh/wiki/Scanning). Now the Master has to decide if accept or deny this connection and in case of success, it sends back the connection parameters (latency, interval, timeout) using *esp_ble_gap_update_conn_params()* primitive. Now that the connection is established the Slave sends a MTU request using *esp_ble_gattc_send_mtu_req()* and at the same time  looks for the available services and characteristics using *esp_ble_gattc_search_service()*. Master simply replies with the data requested by the Slave. Now that services have been discovered the Slave registers for notifications using *esp_ble_gattc_write_char_descr()* primitive and eventually sends another message having value 0x04 which let know the server if the client connecting is an internal one i.e. another Master. Now the Master registers the Slave for notifications which may be a change in characteristics or a connection to a new device on the network.
+
 # Application layer
 Explanation of Scan use in upper-tier + wrappers + choices criteria.
